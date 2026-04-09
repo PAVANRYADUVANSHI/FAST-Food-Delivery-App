@@ -24,6 +24,40 @@ API.interceptors.response.use(
   }
 )
 
+// Static fallback foods for Netlify demo (no backend needed)
+const DEMO_FOODS = [
+  {id:1,name:'Chicken Biryani',category:'Biryani',price:199,rating:4.5,ratingCount:2341,prepTime:30,veg:false,bestseller:true,description:'Aromatic basmati rice with tender chicken'},
+  {id:2,name:'Veg Biryani',category:'Biryani',price:149,rating:4.3,ratingCount:1823,prepTime:25,veg:true,bestseller:false,description:'Fragrant rice with fresh vegetables'},
+  {id:3,name:'Mutton Biryani',category:'Biryani',price:249,rating:4.7,ratingCount:3012,prepTime:40,veg:false,bestseller:true,description:'Slow-cooked mutton with saffron rice'},
+  {id:4,name:'Margherita Pizza',category:'Pizza',price:199,rating:4.4,ratingCount:1567,prepTime:20,veg:true,bestseller:true,description:'Classic tomato sauce with mozzarella'},
+  {id:5,name:'Pepperoni Pizza',category:'Pizza',price:249,rating:4.6,ratingCount:2134,prepTime:22,veg:false,bestseller:true,description:'Loaded with spicy pepperoni slices'},
+  {id:6,name:'BBQ Chicken Pizza',category:'Pizza',price:279,rating:4.5,ratingCount:1890,prepTime:25,veg:false,bestseller:false,description:'Smoky BBQ sauce with grilled chicken'},
+  {id:7,name:'Classic Veg Burger',category:'Burger',price:99,rating:4.2,ratingCount:987,prepTime:15,veg:true,bestseller:false,description:'Crispy veggie patty with fresh veggies'},
+  {id:8,name:'Chicken Burger',category:'Burger',price:129,rating:4.5,ratingCount:2341,prepTime:15,veg:false,bestseller:true,description:'Juicy chicken patty with special sauce'},
+  {id:9,name:'Zinger Burger',category:'Burger',price:149,rating:4.6,ratingCount:3210,prepTime:18,veg:false,bestseller:true,description:'Spicy crispy chicken with coleslaw'},
+  {id:10,name:'Butter Chicken',category:'North Indian',price:249,rating:4.8,ratingCount:4521,prepTime:25,veg:false,bestseller:true,description:'Creamy tomato-based chicken curry'},
+  {id:11,name:'Paneer Butter Masala',category:'North Indian',price:219,rating:4.6,ratingCount:3210,prepTime:20,veg:true,bestseller:true,description:'Rich paneer in buttery tomato gravy'},
+  {id:12,name:'Dal Makhani',category:'North Indian',price:179,rating:4.5,ratingCount:2100,prepTime:20,veg:true,bestseller:false,description:'Slow-cooked black lentils in cream'},
+  {id:13,name:'Masala Dosa',category:'South Indian',price:89,rating:4.4,ratingCount:1876,prepTime:15,veg:true,bestseller:true,description:'Crispy dosa with spiced potato filling'},
+  {id:14,name:'Idli Sambar',category:'South Indian',price:69,rating:4.3,ratingCount:1234,prepTime:10,veg:true,bestseller:false,description:'Soft idlis with tangy sambar'},
+  {id:15,name:'Veg Fried Rice',category:'Chinese',price:149,rating:4.3,ratingCount:1456,prepTime:20,veg:true,bestseller:false,description:'Wok-tossed rice with vegetables'},
+  {id:16,name:'Chilli Chicken',category:'Chinese',price:199,rating:4.6,ratingCount:2890,prepTime:25,veg:false,bestseller:true,description:'Crispy chicken in spicy chilli sauce'},
+  {id:17,name:'Hakka Noodles',category:'Noodles',price:149,rating:4.4,ratingCount:1678,prepTime:20,veg:false,bestseller:false,description:'Stir-fried noodles with veggies'},
+  {id:18,name:'Chocolate Brownie',category:'Desserts',price:99,rating:4.7,ratingCount:2341,prepTime:5,veg:true,bestseller:true,description:'Warm fudgy brownie with ice cream'},
+  {id:19,name:'Gulab Jamun',category:'Desserts',price:79,rating:4.5,ratingCount:1890,prepTime:5,veg:true,bestseller:false,description:'Soft milk dumplings in sugar syrup'},
+  {id:20,name:'Samosa',category:'Snacks',price:49,rating:4.3,ratingCount:987,prepTime:10,veg:true,bestseller:false,description:'Crispy pastry with spiced potato filling'},
+  {id:21,name:'French Fries',category:'Snacks',price:79,rating:4.4,ratingCount:2134,prepTime:10,veg:true,bestseller:true,description:'Golden crispy fries with dipping sauce'},
+  {id:22,name:'Pav Bhaji',category:'Snacks',price:99,rating:4.5,ratingCount:1567,prepTime:15,veg:true,bestseller:false,description:'Spiced mashed veggies with buttered pav'},
+  {id:23,name:'Mango Shake',category:'Beverages',price:89,rating:4.6,ratingCount:1234,prepTime:5,veg:true,bestseller:true,description:'Fresh mango blended with chilled milk'},
+  {id:24,name:'Cold Coffee',category:'Beverages',price:99,rating:4.5,ratingCount:1890,prepTime:5,veg:true,bestseller:false,description:'Creamy iced coffee with chocolate'},
+  {id:25,name:'Chocolate Cake',category:'Cake',price:149,rating:4.7,ratingCount:2341,prepTime:5,veg:true,bestseller:true,description:'Rich moist chocolate layer cake'},
+  {id:26,name:'Red Velvet Cake',category:'Cake',price:169,rating:4.6,ratingCount:1678,prepTime:5,veg:true,bestseller:false,description:'Classic red velvet with cream cheese'},
+  {id:27,name:'Caesar Salad',category:'Salad',price:149,rating:4.3,ratingCount:876,prepTime:10,veg:true,bestseller:false,description:'Crisp romaine with caesar dressing'},
+  {id:28,name:'Club Sandwich',category:'Sandwich',price:129,rating:4.4,ratingCount:1234,prepTime:12,veg:false,bestseller:false,description:'Triple-decker with chicken and veggies'},
+  {id:29,name:'Spaghetti Bolognese',category:'Pasta',price:199,rating:4.5,ratingCount:1456,prepTime:25,veg:false,bestseller:false,description:'Classic pasta with rich meat sauce'},
+  {id:30,name:'Paneer Tikka',category:'Pure Veg',price:199,rating:4.6,ratingCount:2100,prepTime:20,veg:true,bestseller:true,description:'Grilled paneer with tandoori spices'},
+]
+
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [cart, setCart] = useState({})
@@ -56,17 +90,22 @@ export const AppProvider = ({ children }) => {
 
   const fetchFoods = async () => {
     try {
-      // Fetch ALL foods - no limit
       const { data } = await API.get('/foods')
       setFoods(data)
-    } catch (e) { console.error(e) }
+    } catch (e) {
+      // Backend not available (Netlify demo) - use static data
+      setFoods(DEMO_FOODS)
+    }
   }
 
   const fetchCategories = async () => {
     try {
       const { data } = await API.get('/foods/categories')
       setCategories(data)
-    } catch (e) { console.error(e) }
+    } catch (e) {
+      // Fallback categories from demo foods
+      setCategories([...new Set(DEMO_FOODS.map(f => f.category))])
+    }
   }
 
   const login = async (email, password) => {

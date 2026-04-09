@@ -30,8 +30,12 @@ export default function Home() {
     API.get('/foods/bestsellers').then(r => {
       setBestsellers(r.data)
       setLoading(false)
-    }).catch(() => setLoading(false))
-  }, [])
+    }).catch(() => {
+      // Fallback: filter bestsellers from foods context
+      setBestsellers(foods.filter(f => f.bestseller).slice(0, 8))
+      setLoading(false)
+    })
+  }, [foods])
 
   // Auto rotate hero background
   useEffect(() => {
