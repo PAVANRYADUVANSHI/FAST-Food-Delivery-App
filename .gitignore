@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+target/
+*.class
+*.jar
+*.war
+.env
+.env.local
+uploads/
+npm-debug.log*
+.DS_Store
+*.iml
+.idea/
