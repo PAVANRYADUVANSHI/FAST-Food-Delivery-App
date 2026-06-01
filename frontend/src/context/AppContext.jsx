@@ -4,7 +4,7 @@ import toast from 'react-hot-toast'
 
 const AppContext = createContext()
 
-const API = axios.create({ baseURL: '/api' })
+const API = axios.create({ baseURL: '/api', timeout: 3000 })
 
 API.interceptors.request.use(config => {
   const token = localStorage.getItem('token')
@@ -61,8 +61,8 @@ const DEMO_FOODS = [
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [cart, setCart] = useState({})
-  const [foods, setFoods] = useState([])
-  const [categories, setCategories] = useState([])
+  const [foods, setFoods] = useState(DEMO_FOODS)
+  const [categories, setCategories] = useState([...new Set(DEMO_FOODS.map(f => f.category))])
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
@@ -91,9 +91,8 @@ export const AppProvider = ({ children }) => {
   const fetchFoods = async () => {
     try {
       const { data } = await API.get('/foods')
-      setFoods(data)
+      setFoods(Array.isArray(data) ? data : DEMO_FOODS)
     } catch (e) {
-      // Backend not available (Netlify demo) - use static data
       setFoods(DEMO_FOODS)
     }
   }
@@ -101,9 +100,8 @@ export const AppProvider = ({ children }) => {
   const fetchCategories = async () => {
     try {
       const { data } = await API.get('/foods/categories')
-      setCategories(data)
+      setCategories(Array.isArray(data) ? data : [...new Set(DEMO_FOODS.map(f => f.category))])
     } catch (e) {
-      // Fallback categories from demo foods
       setCategories([...new Set(DEMO_FOODS.map(f => f.category))])
     }
   }

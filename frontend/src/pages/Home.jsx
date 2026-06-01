@@ -43,13 +43,14 @@ export default function Home() {
     return () => clearInterval(t)
   }, [])
 
-  const allFoods        = foods
-  const freeDelivery    = foods.filter(f => f.price >= 299)
-  const newArrivals     = [...foods].reverse().slice(0, 40)
-  const weekendSpecial  = foods.filter(f => f.rating >= 4.3)
-  const vegFoods        = foods.filter(f => f.veg)
-  const budgetFoods     = foods.filter(f => f.price <= 150)
-  const categoryFoods   = selectedCat ? foods.filter(f => f.category === selectedCat) : foods
+  const safeFoods       = Array.isArray(foods) ? foods : []
+  const allFoods        = safeFoods
+  const freeDelivery    = safeFoods.filter(f => f.price >= 299)
+  const newArrivals     = [...safeFoods].reverse().slice(0, 40)
+  const weekendSpecial  = safeFoods.filter(f => f.rating >= 4.3)
+  const vegFoods        = safeFoods.filter(f => f.veg)
+  const budgetFoods     = safeFoods.filter(f => f.price <= 150)
+  const categoryFoods   = selectedCat ? safeFoods.filter(f => f.category === selectedCat) : safeFoods
 
   const TABS = [
     { id:'all',     label:'🍽️ All',            count: allFoods.length,       foods: allFoods },
@@ -60,7 +61,7 @@ export default function Home() {
     { id:'budget',  label:'💰 Under ₹150',      count: budgetFoods.length,    foods: budgetFoods },
   ]
 
-  const displayFoods = selectedCat ? categoryFoods : (TABS.find(t => t.id === activeTab)?.foods || allFoods)
+  const displayFoods = Array.isArray(selectedCat ? categoryFoods : (TABS.find(t => t.id === activeTab)?.foods || allFoods)) ? (selectedCat ? categoryFoods : (TABS.find(t => t.id === activeTab)?.foods || allFoods)) : []
 
   return (
     <div className="bg-[#f8f8f8] min-h-screen">

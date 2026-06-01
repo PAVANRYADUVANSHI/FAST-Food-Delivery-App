@@ -14,7 +14,7 @@ export default function Menu() {
   const [displayFoods, setDisplayFoods] = useState([])
 
   useEffect(() => {
-    let result = [...foods]
+    let result = Array.isArray(foods) ? [...foods] : []
     if (category !== 'All') result = result.filter(f => f.category === category)
     if (vegOnly) result = result.filter(f => f.veg)
     if (sort === 'price_asc') result.sort((a, b) => a.price - b.price)
@@ -30,7 +30,7 @@ export default function Menu() {
       const results = await searchFoods(q)
       setDisplayFoods(results)
     } else if (q.length === 0) {
-      setDisplayFoods(foods)
+      setDisplayFoods(Array.isArray(foods) ? foods : [])
     }
   }
 
